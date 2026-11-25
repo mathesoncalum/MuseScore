@@ -62,6 +62,9 @@ void NotationPaintView::onNotationSetup()
         }
         emit showAutomationTooltipRequested(viewPos, val);
     });
+    m_notationAutomationController->showRectRequested().onReceive(this, [this](const muse::RectF& logicRect) {
+        adjustCanvasPosition(logicRect);
+    });
 
     AbstractNotationPaintView::onNotationSetup();
 }
